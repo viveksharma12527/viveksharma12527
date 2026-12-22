@@ -1,0 +1,31 @@
+{
+  "username": "viveksharma12527",
+  "name": "VIVEK",
+  "fullName": "Vivek Kumar Sharma",
+  "role": "Software and AI engineer: Java backends, LLM agents",
+  "location": "Milan, Italy",
+  "photo": { "file": "avatar.jpg", "crop": { "left": 150, "top": 0, "size": 1070 } },
+  "about": [
+    { "message": "thesis: detecting synthetic speech with mixtures of experts", "date": "now" },
+    { "message": "1st place, Agentic AI Career Competition at Politecnico di Milano", "date": "Oct 2026" },
+    { "message": "supervising 4 student teams in Distributed Software Development", "date": "Oct 2026" },
+    { "message": "AgentForensics paper accepted at the ICANN 2026 workshops", "date": "2026" },
+    { "message": "moved to Milan for an M.Sc. in Computer Science Engineering", "date": "Sep 2024" },
+    { "message": "single sign-on across 15 microservices at Star Health, 2M+ users", "date": "2023" },
+    { "message": "init: payout services in Java and Spring Boot at Pine Labs", "date": "Jun 2021" }
+  ],
+  "stack": ["Java", "Spring Boot", "Python", "FastAPI", "TypeScript", "React", "Kafka", "PostgreSQL", "MongoDB", "Redis", "Docker", "Kubernetes", "AWS", "PyTorch", "Hugging Face", "LangChain"],
+  "languages": { "exclude": ["Jupyter Notebook", "HTML"], "note": "Notebooks and bundled HTML not counted" },
+  "projects": [
+    { "name": "AgentForensics", "url": "https://drive.google.com/file/d/1rlvk9h4C5NE7rQxLyMtpzJ0RwYqj2BNB/view", "description": "An LLM orchestrator asks 4 detector agents whether an image is AI-generated, then writes one verdict. Team paper.", "language": "Python", "tags": ["multi-agent", "MCP", "A2A"], "action": "paper" },
+    { "name": "PoliMi Millionaire", "url": "https://github.com/viveksharma12527/NLP-Project", "description": "A quiz-show agent on Llama 3.1 8B with hybrid search and tools. Its best run got all 15 questions right.", "language": "Python", "tags": ["RAG", "ReAct", "vLLM"], "action": "code" },
+    { "name": "VT-Annotator", "url": "https://github.com/viveksharma12527/ml-data-platform/tree/integration_test_fix", "description": "A platform for labelling image datasets, with separate roles for annotators, data specialists and ML engineers.", "language": "TypeScript", "tags": ["React", "PostgreSQL", "Docker"], "action": "code" },
+    { "name": "WaySense", "url": "https://github.com/viveksharma12527/ai_prod_voice", "description": "Photograph a product page and hear it described: OCR reads it, an LLM sums it up, a voice model speaks.", "language": "Python", "tags": ["FastAPI", "Mixtral", "OCR"], "action": "code" }
+  ],
+  "links": [
+    { "label": "Portfolio", "icon": "globe", "url": "https://viveksharma12527.github.io/" },
+    { "label": "GitHub", "icon": "GitHub", "url": "https://github.com/viveksharma12527" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/vivek-kumar-sharma-306578199" },
+    { "label": "Email", "icon": "mail", "url": "mailto:vivek.sharma187333@gmail.com" }
+  ]
+}
