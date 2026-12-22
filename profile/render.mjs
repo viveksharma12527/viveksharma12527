@@ -10,7 +10,7 @@ import * as icons from 'simple-icons';
 const here = new URL('./', import.meta.url);
 const root = new URL('../', here);
 const cfg = JSON.parse(await readFile(new URL('config.json', here), 'utf8'));
-const LOOP = 12; // seconds
+const BUILD = 12; // seconds; the `start` values below are % of this. Each card builds once, then stays.
 
 const THEMES = {
   light: { card: '#FBF3EC', border: '#EAD3CC', text: '#1E0B0C', dim: '#7A5E5A', accent: '#E1141A',
@@ -51,13 +51,13 @@ class Card {
     Object.assign(this, { w, h, t: THEMES[theme], title, body: [], defs: [], css: new Map(), chars: { 400: new Set(), 700: new Set() } });
   }
   add(...s) { this.body.push(...s); }
-  // Class that builds an element at `start` % of the loop, holds it, then clears. With no animation it is simply visible.
+  // Class that builds an element at `start` % of BUILD and leaves it in place. With no animation it is simply visible.
   at(kind, start) {
     const s = Math.round(start * 2) / 2;
     const id = `${kind}${String(s).replace('.', '_')}`;
     if (!this.css.has(id)) {
       const from = s ? `0%,${s}%` : '0%';
-      this.css.set(id, `@keyframes ${id}{${from}{${HIDDEN[kind]}}${s + 3}%,93%{opacity:1;transform:none}96%,100%{${kind === 'draw' ? 'opacity:0;' : ''}${HIDDEN[kind]}}}.${id}{animation-name:${id}}`);
+      this.css.set(id, `@keyframes ${id}{${from}{${HIDDEN[kind]}}${s + 3}%,100%{opacity:1;transform:none}}.${id}{animation-name:${id}}`);
     }
     return `a ${kind === 'draw' ? 'top ' : ''}${id}`;
   }
@@ -87,7 +87,7 @@ class Card {
       faces += `@font-face{font-family:JBM;font-weight:${w};src:url(data:font/woff2;base64,${f.toString('base64')}) format("woff2")}`;
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" role="img" aria-label="${esc(this.title)}"><title>${esc(this.title)}</title><style>${faces}`
-      + `text{font-family:JBM,ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}.a{animation:${LOOP}s ease-out infinite both;transform-box:fill-box;transform-origin:center}.top{transform-origin:top}${[...this.css.values()].join('')}`
+      + `text{font-family:JBM,ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none;white-space:pre}.a{animation:${BUILD}s ease-out both;transform-box:fill-box;transform-origin:center}.top{transform-origin:top}${[...this.css.values()].join('')}`
       + `@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`
       + (this.defs.length ? `<defs>${this.defs.join('')}</defs>` : '')
       + `<rect x="1" y="1" width="${this.w - 2}" height="${this.h - 2}" rx="14" fill="${this.t.card}" stroke="${this.t.border}" stroke-width="2"/>${this.body.join('')}</svg>\n`;
@@ -229,7 +229,7 @@ const cards = {
     // light sweep across the letters
     c.defs.push(`<clipPath id="n">${lit.map(([[x, y]]) => c.sq(x, y, s)).join('')}</clipPath>`,
       `<linearGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
-    c.css.set('sweep', '@keyframes sweep{0%,34%{transform:translateX(0)}48%,60%{transform:translateX(1000px)}60.1%{transform:translateX(0)}74%,100%{transform:translateX(1000px)}}.sweep{animation:sweep 12s linear infinite both}');
+    c.css.set('sweep', `@keyframes sweep{0%,34%{transform:translateX(0)}48%,100%{transform:translateX(1000px)}}.sweep{animation:sweep ${BUILD}s linear both}`);
     c.add(`<g clip-path="url(#n)"><rect class="sweep" x="${nx - 170}" y="${ny}" width="160" height="${r1(rows * pitch)}" fill="url(#s)"/></g>`);
     c.add(c.text(nx, 346, cfg.role, { size: 23, bold: true, cls: c.at('fade', 22) }),
       `<g class="${c.at('fade', 25)}">${c.sq(nx, 370, 13, t.accent)}${c.text(nx + 24, 383, cfg.location, { size: 19, fill: t.dim })}</g>`);
